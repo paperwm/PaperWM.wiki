@@ -19,6 +19,7 @@ File: [dwm-ish-bindings.txt](https://github.com/paperwm/PaperWM/files/3794708/dw
 
 Try out these bindings:
 
+
 ```bash
 PREV_BINDINGS=paperwm-bindings-$(date +%F_%T).txt
 dconf dump /org/gnome/shell/extensions/paperwm/keybindings/ > $PREV_BINDINGS
@@ -34,3 +35,11 @@ Revert to previous bindings:
 dconf reset -f /org/gnome/shell/extensions/paperwm/keybindings/
 cat $PREV_BINDINGS | dconf load /org/gnome/shell/extensions/paperwm/keybindings/
 ```
+
+# Add your own favorite bindings
+
+- Modify the keybindings to your liking
+- Download [renderKeybindings.js](https://raw.githubusercontent.com/wiki/paperwm/PaperWM/files/renderKeybindings.js "renderKeybindings.js")
+- Upload the result of `dconf dump /org/gnome/shell/extensions/paperwm/keybindings/` somewhere (eg. a [gist](https://gist.github.com/mine))
+- Run `gjs renderKeybindings.js` to render a markdown table of the modified binding
+- Edit this page
