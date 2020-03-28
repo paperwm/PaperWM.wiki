@@ -36,6 +36,10 @@ dconf reset -f /org/gnome/shell/extensions/paperwm/keybindings/
 cat $PREV_BINDINGS | dconf load /org/gnome/shell/extensions/paperwm/keybindings/
 ```
 
+# Other
+
+- [Vim-ish](https://github.com/trst/PaperWM-Vim-ish-Keybindings)
+
 # Add your own favorite bindings
 
 - Modify the keybindings to your liking
