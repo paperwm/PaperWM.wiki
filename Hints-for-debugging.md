@@ -6,7 +6,7 @@ In Gnome the Looking Glass can be opened with `Alt`+`F2`.
 
 In Gnome 45 you can get to PaperWMs internal state using:
 
-```
+```js
 PaperWM = await import("file://" + global.userdatadir + "/extensions/paperwm@paperwm.github.com/imports.js")
 ```
 
@@ -14,7 +14,7 @@ From there you have access to most other modules. You can also import other file
 
 In Gnome 44 and older you have to use:
 
-```
+```js
 PaperWM = Main.extensionManager.lookup("paperwm@paperwm.github.com").imports
 ```
 
