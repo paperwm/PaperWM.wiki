@@ -1,6 +1,6 @@
 # Looking Glass
 
-In Gnome the Looking Glass can be opened with `Alt`+`F2`.
+In Gnome the Looking Glass can be opened with `Alt`+`F2` and typing `lg` and `ENTER`.
 
 ## Getting PaperWMs internal state
 
