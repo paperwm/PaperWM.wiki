@@ -57,3 +57,11 @@ The end of your `flake.nix` should now look like this (here, GNOME 46.4):
   inputs."nixpkgs".url = github:NixOS/nixpkgs/30c9efeef01e2ad4880bff6a01a61dd99536b3c9;
   ...
 ```
+
+### Saving storage space
+
+Running the VM requires around 4GB of local storage. To delete the VM's files and save space, run the following command:
+
+```
+nix-collect-garbage -d
+```
