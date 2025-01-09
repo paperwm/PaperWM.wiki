@@ -16,6 +16,9 @@ To enable graphical acceleration, due to limitations with Nix, you need to insta
 
 ```sh
 nixGLIntel nix run .\#vm -- -device virtio-gpu-gl -display gtk,gl=on
+
+# Alternatively, on Nvidia:
+nixGLNvidia nix run .\#vm -- -device virtio-gpu-gl -display gtk,gl=on
 ```
 
 ## Preserved state across reboots
