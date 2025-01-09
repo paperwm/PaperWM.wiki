@@ -1,0 +1,56 @@
+A lightweight virtual machine has been introduced in [#982](https://github.com/paperwm/PaperWM/pull/982) which allows quickly testing the latest GNOME Shell (on NixOS) with PaperWM installed and default settings.
+
+To run the VM, you need to have [Nix](https://nixos.org/nix) installed on your system, and permissions to run a KVM virtual machine. I strongly recommend using **Nix Flakes**, which involves adding the following line to `$HOME/.config/nix/nix.conf` (or `/etc/nix/nix.conf`):
+
+```ini
+extra-experimental-features = nix-command flakes
+```
+
+The following command spawns the VM **without graphical acceleration**:
+
+```sh
+nix run .\#vm
+```
+
+To enable graphical acceleration, due to limitations with Nix, you need to install [NixGL](https://github.com/nix-community/nixgl) and run the VM within it:
+
+```sh
+nixGLIntel nix run .\#vm -- -device virtio-gpu-gl -display gtk,gl=on
+```
+
+## Preserved state across reboots
+
+The virtual machine will automatically preserve configuration changes to PaperWM inside the virtual machine. To reset the VM or run concurrent instances, move/delete the `nixos.qcow2` file in the current directory.
+
+## Changing NixOS/GNOME version
+
+Thanks to the Nix flakes system, we can change which version of NixOS the VM is based on relatively easily.
+
+### Upgrading to latest
+
+Simply run the following command:
+
+```sh
+# Nix 2.21 or later
+nix flake update nixpkgs
+
+# Older versions (you should really upgrade!)
+nix flake lock --update-input nixpkgs
+```
+
+This will update the `flake.lock` file in this repository to point to the latest Nixpkgs, updating all packages in the VM. This is a regular maintenance task, which will ideally be carried out by a bot in the near future.
+
+### Targeting a specific GNOME version
+
+1. Locate the desired GNOME version [on this page](http://nixhub.io/packages/gnome-shell) (or [here](https://www.nixhub.io/packages/gnome.gnome-shell) for versions prior to 46)
+2. Copy the "Nixpkgs reference" associated with it
+3. Add the hash to the end of the `nixpkgs` input spec, in `flake.nix`
+
+The end of your `flake.nix` should now look like this (here, GNOME 46.4):
+
+```nix
+{ description = "Tiled, scrollable window management for GNOME Shell";
+
+  inputs."nixpkgs".url = github:NixOS/nixpkgs/30c9efeef01e2ad4880bff6a01a61dd99536b3c9;
+  ...
+```
