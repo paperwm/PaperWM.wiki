@@ -49,7 +49,7 @@ You can add another screen to the VM, using a `device` option.
 
 ```sh
 # You can repeat this option for each additional display
-nix run .\#vm ... -device qxl
+nix run .\#vm -- ... -device qxl
 ```
 
 ## Preserved state across reboots
