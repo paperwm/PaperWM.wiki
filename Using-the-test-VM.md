@@ -21,6 +21,35 @@ nixGLIntel nix run .\#vm -- -device virtio-gpu-gl -display gtk,gl=on
 nixGLNvidia nix run .\#vm -- -device virtio-gpu-gl -display gtk,gl=on
 ```
 
+## Non-standard devices
+
+QEMU can be used to test hardware configurations which do not necessarily reflect what you are currently running. Below are some options tested for hardware setups which PaperWM aims to support:
+
+### Touch screen
+
+You can connect a touch screen to the VM, which will copy all touch screen events into the VM:
+
+```sh
+nix run .#vm ... -device virtio-multitouch-pci
+
+# Without hardware touch screen, simulate touch events
+#FIXME: remove usb-tablet from QEMU to let simulated touch events happen
+env GTK_DEBUG=touchscreen nix run .#vm ... -device virtio-multitouch-pci -display gtk,gl=on,grab-on-hover=off,show-cursor=on
+```
+
+### Multiple displays
+
+You can add another screen to the VM, using a `device` option.
+
+> [!NOTE]
+>
+> The graphical acceleration tip above already adds a secondary display, which can be activated from the "View" menu
+
+```sh
+# You can repeat this option for each additional display
+nix run .\#vm ... -device qxl
+```
+
 ## Preserved state across reboots
 
 The virtual machine will automatically preserve configuration changes to PaperWM inside the virtual machine. To reset the VM or run concurrent instances, move/delete the `nixos.qcow2` file in the current directory.
