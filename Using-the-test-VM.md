@@ -23,7 +23,10 @@ nixGLNvidia nix run .\#vm -- -device virtio-gpu-gl -display gtk,gl=on
 
 ## Non-standard devices
 
-QEMU can be used to test hardware configurations which do not necessarily reflect what you are currently running. Below are some options tested for hardware setups which PaperWM aims to support:
+QEMU can be used to test hardware configurations which do not necessarily reflect what you are currently running. Below are some options tested for hardware setups which PaperWM aims to support.
+
+> [!TIP]
+> Unless mentioned otherwise, the options below can be combined with other QEMU options, including the video acceleration tip above.
 
 ### Touch screen
 
@@ -42,7 +45,6 @@ env GTK_DEBUG=touchscreen nix run .\#vm ... -device virtio-multitouch-pci -displ
 You can add another screen to the VM, using a `device` option.
 
 > [!NOTE]
->
 > The graphical acceleration tip above already adds a secondary display, which can be activated from the "View" menu
 
 ```sh
