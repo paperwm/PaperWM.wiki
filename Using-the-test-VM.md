@@ -49,7 +49,7 @@ This will update the `flake.lock` file in this repository to point to the latest
 2. Copy the "Nixpkgs reference" associated with it
 3. Add the hash to the end of the `nixpkgs` input spec, in `flake.nix`
 
-The end of your `flake.nix` should now look like this (here, GNOME 46.4):
+The start of your `flake.nix` should now look like this (here, GNOME 46.4):
 
 ```nix
 { description = "Tiled, scrollable window management for GNOME Shell";
