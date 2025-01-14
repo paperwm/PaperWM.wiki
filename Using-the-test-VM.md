@@ -33,11 +33,11 @@ QEMU can be used to test hardware configurations which do not necessarily reflec
 You can connect a touch screen to the VM, which will copy all touch screen events into the VM:
 
 ```sh
-nix run .\#vm ... -device virtio-multitouch-pci
+nix run .\#vm -- ... -device virtio-multitouch-pci
 
 # Without hardware touch screen, simulate touch events
 #FIXME: remove usb-tablet from QEMU to let simulated touch events happen
-env GTK_DEBUG=touchscreen nix run .\#vm ... -device virtio-multitouch-pci -display gtk,gl=on,grab-on-hover=off,show-cursor=on
+env GTK_DEBUG=touchscreen nix run .\#vm -- ... -device virtio-multitouch-pci -display gtk,gl=on,grab-on-hover=off,show-cursor=on
 ```
 
 ### Multiple displays
