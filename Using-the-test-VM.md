@@ -85,6 +85,8 @@ The NixOS project provides upcoming releases of GNOME on their `gnome` branch. A
   ...
 ```
 
+> [!WARNING]
+> The NixOS project does not provide binaries for staging versions, so this change will cause a lot of rebuilding from source. A beefy machine is recommended!
 
 ### Targeting a specific GNOME version
 
