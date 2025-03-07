@@ -74,6 +74,18 @@ nix flake lock --update-input nixpkgs
 
 This will update the `flake.lock` file in this repository to point to the latest Nixpkgs, updating all packages in the VM. This is a regular maintenance task, which will ideally be carried out by a bot in the near future.
 
+### Testing a beta version
+
+The NixOS project provides upcoming releases of GNOME on their `gnome` branch. Add that branch to the end of the `nixpkgs` input spec, in `flake.nix`:
+
+```nix
+{ description = "Tiled, scrollable window management for GNOME Shell";
+
+  inputs."nixpkgs".url = github:NixOS/nixpkgs/gnome;
+  ...
+```
+
+
 ### Targeting a specific GNOME version
 
 1. Locate the desired GNOME version [on this page](http://nixhub.io/packages/gnome-shell) (or [here](https://www.nixhub.io/packages/gnome.gnome-shell) for versions prior to 46)
