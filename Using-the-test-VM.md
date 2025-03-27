@@ -52,6 +52,10 @@ You can add another screen to the VM, using a `device` option.
 nix run .\#vm -- ... -device qxl
 ```
 
+## It launched but PaperWM is disabled!
+
+GNOME automatically falls back to a state with extensions disabled if an extension crashes. Open a terminal in the VM and check `journalctl` for signs of a previous crash.
+
 ## Preserved state across reboots
 
 The virtual machine will automatically preserve configuration changes to PaperWM inside the virtual machine. To reset the VM or run concurrent instances, move/delete the `nixos.qcow2` file in the current directory.
