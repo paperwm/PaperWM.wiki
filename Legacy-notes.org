@@ -203,7 +203,7 @@ Low level window management and input handling happens through [[https://develop
 
 ** Input handling
 
-(Also see [[Keybinding system]]) 
+(Also see [[#keybinding-system][Keybinding system]]) 
 
 Input is normally fully handled by X11. This means that even though gnome-shell use clutter (which have input mechanisms) inputs does not normally go through clutter.
 
