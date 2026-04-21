@@ -19,9 +19,12 @@ Once enrolled as a maintainer, you can feature yourself on [`CONTRIBUTING.md`](h
 ## How do I merge PRs?
 
 PaperWM being a community-driven project, our main source of work and bug fixes are pull requests on this GitHub repository. Given the sensitive nature of GNOME extensions (if it dies the whole desktop dies with it) we strive to keep a level of quality in contributions. In no particular order, these are the points you should look out for as reviewer and maintainer:
+- [ ] **Is the code targeting `develop`?** Unfortunately GitHub does not let us define a separate "default branch" for PRs to target. We have chosen to keep `release` as the default for cloning and bug tracking purposes, but contributions should always target the `develop` branch.
 - [ ] **Is the code clean?** For instance, no trailing spaces, no tabs for indent when the rest is spaces.
 - [ ] **Does it run on the latest supported GNOME version?** To help with this, we have developed a [test virtual machine](https://github.com/PaperWM/PaperWM/wiki/Using-the-test-VM) with PaperWM preinstalled, where you can test things without messing with your main system. Personally, I also recommend daily-driving the PR on your main system to watch for eventual instabilities.
 - [ ] **Is it regression-free?** Unfortunately, right now the unit testing system isn't done ([do consider helping out!](https://github.com/PaperWM/PaperWM/pull/1141)), but you should try covering complex interactions like multiple monitors and touch screens, to ensure these features aren't broken by the PR.
+
+Leave an approving review and invite other maintainers to review the PR if possible before merging. Apart from that, use the default merging rules we've set up and be aware that merging a PaperWM branch as a PR will delete that branch.
 
 ## How do I submit a new release?
 
